@@ -5,6 +5,12 @@ Videojuego académico de aventura y puzzles **2D con vista cenital**, ambientado
 **Asignatura:** Creación de Videojuegos · **Docente:** Gabriel Barrón Rodríguez  
 **Equipo:** Agustín López Parra ([agustn134](https://github.com/agustn134)) y Carlos Manuel Palma Muñoz ([elmanee](https://github.com/elmanee)).
 
+## Descargar para Android
+
+**[Descargar YaCasi.apk](https://raw.githubusercontent.com/agustn134/ya-casi/entrega/ordinario/YaCasi.apk)** (52 MB). Compatible con celulares ARM64 con Android 7.1 o posterior.
+
+Abre el APK descargado desde la app **Archivos** de tu celular. Si Android solicita autorización para instalar desde esa fuente, concédela y vuelve al instalador. Al terminar, pulsa **Abrir** y elige un nivel desde el menú principal.
+
 ## Estado del proyecto
 
 **En desarrollo.** El código integrado revisado está en la rama [`nivel/02-biblioteca`](https://github.com/agustn134/ya-casi/tree/nivel%2F02-biblioteca). Esta descripción no implica que esos cambios ya estén integrados en `main` ni que exista una versión final publicada.
@@ -39,7 +45,7 @@ El nivel 4 actual se aparta del plan original de llave, contraseña y sospecha. 
 | Pausar o continuar | Esc |
 | Reiniciar al terminar | R o botón Reiniciar |
 
-**Tecnologías:** Unity, C#, Universal Render Pipeline 2D, Tilemaps, Input System y TextMesh Pro. Plataformas objetivo: **Windows y Web**. La generación o publicación de una nueva build se registra por separado de la disponibilidad del código.
+**Tecnologías:** Unity, C#, Universal Render Pipeline 2D, Tilemaps, Input System y TextMesh Pro. Plataformas objetivo: **Windows, Web y Android**.
 
 ## Recursos y créditos
 

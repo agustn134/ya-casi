@@ -83,8 +83,9 @@ public sealed class LevelFourIntro : MonoBehaviour
             movement.y = (keys.wKey.isPressed || keys.upArrowKey.isPressed ? 1 : 0) - (keys.sKey.isPressed || keys.downArrowKey.isPressed ? 1 : 0);
         }
         if (pad != null && pad.leftStick.ReadValue().sqrMagnitude > .04f) movement = pad.leftStick.ReadValue();
+        if (TouchGameControls.Direction.sqrMagnitude > .01f) movement = TouchGameControls.Direction;
         movement = Vector2.ClampMagnitude(movement, 1);
-        motor.Sprinting = keys != null && (keys.leftShiftKey.isPressed || keys.rightShiftKey.isPressed);
+        motor.Sprinting = (keys != null && (keys.leftShiftKey.isPressed || keys.rightShiftKey.isPressed)) || TouchGameControls.Sprint;
         bool near = CanClimbAt(player.position);
         action.interactable = near;
         action.GetComponentInChildren<TMP_Text>().text = near ? "Trepar la malla  [E]" : "Acércate a la malla";
