@@ -69,6 +69,7 @@ public sealed class LevelFourMission : MonoBehaviour
         healthFill = healthColor.rectTransform; healthFill.anchorMin = healthFill.anchorMax = new Vector2(0, .5f); healthFill.pivot = new Vector2(0, .5f); healthFill.anchoredPosition = new Vector2(5, 0); healthFill.sizeDelta = new Vector2(330, 20); healthColor.raycastTarget = false;
         hint = Label(hud.transform, "WASD · Shift correr · Espacio golpear · Esc pausa", new Vector2(0, -510), new Vector2(1500, 45), 24, Cream);
         message = Label(hud.transform, "", new Vector2(0, -410), new Vector2(1400, 70), 29, new Color(1, .84f, .4f));
+        if (Application.isMobilePlatform) LevelFourTouchControls.Build(hud.transform);
         if (GetComponent<LevelFourMinimap>() == null) gameObject.AddComponent<LevelFourMinimap>();
     }
 
@@ -109,6 +110,9 @@ public sealed class LevelFourMission : MonoBehaviour
             motor.Sprinting = keys.leftShiftKey.isPressed || keys.rightShiftKey.isPressed;
             if (keys.eKey.wasPressedThisFrame) Interact();
         }
+        else motor.Sprinting = false;
+        if (TouchGameControls.Direction.sqrMagnitude > .01f) Movement = Vector2.ClampMagnitude(TouchGameControls.Direction, 1);
+        if (TouchGameControls.Sprint) motor.Sprinting = true;
         RefreshHint();
     }
 
@@ -117,7 +121,7 @@ public sealed class LevelFourMission : MonoBehaviour
         if (!CanMove || Intro.Paused || motor == null) return;
         if (CampusActive && !Walkable(body.position)) Teleport(NearestClear(body.position));
         BoundsForStage(out Vector2 min, out Vector2 max);
-        bool sneak = Keyboard.current != null && (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed);
+        bool sneak = (Keyboard.current != null && (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed)) || LevelFourTouchControls.Sneak;
         float speed = sneak ? 1.45f : motor.Sprinting ? 5.2f : 3f;
         Vector2 delta = Movement * (speed * Time.fixedDeltaTime);
         Vector2 desired = body.position + delta;
@@ -195,7 +199,7 @@ public sealed class LevelFourMission : MonoBehaviour
 
     void RefreshHint()
     {
-        string text = "WASD mover · Shift correr · Espacio golpe · Q empujón · Ctrl sigilo · M mapa";
+        string text = Application.isMobilePlatform ? "Flechas mover · Correr · Golpear · Empujar · Sigilo · M mapa" : "WASD mover · Shift correr · Espacio golpe · Q empujón · Ctrl sigilo · M mapa";
         if (CurrentStage == Stage.Campus)
             text = Near(entranceF, 3) ? "E · conectar el celular al panel de alarma del F" : "EDIFICIO F  ·  " + DirectionToF() + "  ·  " + Mathf.CeilToInt(Vector2.Distance(Intro.player.position, entranceF.position)) + " m  ·  evita los conos de visión";
         if (CurrentStage == Stage.Ground)
@@ -205,7 +209,7 @@ public sealed class LevelFourMission : MonoBehaviour
         if (CurrentStage == Stage.Office) text = Near(laptop, 2) ? "E · encender y usar la laptop de Torres" : Near(officeExit, 1.8f) ? "E · volver al pasillo de cubículos" : "LAPTOP AL FONDO · el temporizador sigue corriendo";
         if (CurrentStage == Stage.Escape) text = CanReturnOverFence() ? "E · escalar la malla para salir por este tramo" : "VUELVE A LA MALLA SUR · sin temporizador · cuidado con los guardias";
         if (CurrentStage == Stage.Reunion) text = Near(softwareGroup, 2.8f) ? "E · reunirte con Team Software" : "REGRESA CON TEAM SOFTWARE · callejón";
-        hint.text = text;
+        hint.text = Application.isMobilePlatform ? text.Replace("E · ", "Acción · ") : text;
     }
 
     bool Near(Transform marker, float distance) => marker != null && Vector2.Distance(Intro.player.position, marker.position) < distance;
